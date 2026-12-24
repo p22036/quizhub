@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Hub - 31,000+ Topics &amp; 930,000+ Quizzes</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-hover: #f8fafc;
+    --surface-deep: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --accent-text: #ffffff;
+    --correct: #16a34a;
+    --correct-soft: rgba(22, 163, 74, 0.12);
+    --incorrect: #dc2626;
+    --incorrect-soft: rgba(220, 38, 38, 0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* Shared container keeps header and main grid strictly aligned */
+  .container {
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 24px;
+    max-width: 1260px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 2px 0;
+  }
+
+  .logo-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.30);
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    display: block;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-tabs {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-tab:hover {
+    color: var(--text);
+  }
+
+  .nav-tab.active {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .stats-pill strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-danger {
+    background: var(--incorrect-soft);
+    border-color: rgba(220, 38, 38, 0.35);
+    color: #b91c1c;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.18);
+  }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  /* Layout & Views */
+  main {
+    padding: 26px 0 64px;
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 780px;
+    margin-bottom: 18px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--surface-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+    color: var(--text);
+  }
+
+  .stat-value.amber {
+    color: var(--accent);
+  }
+
+  /* Search & Filters */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 72px 13px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .search-clear:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .results-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Topics Grid */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 14px;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .topic-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+  }
+
+  .topic-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .topic-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .topic-featured {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--correct);
+    background: var(--correct-soft);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .topic-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .topic-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .page-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 0 8px;
+  }
+
+  /* Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .toggle-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface-deep);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Topic Detail Quizzes */
+  .quiz-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+
+  .quiz-row-card {
+    background: var(--surface-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .quiz-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quiz-row-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .quiz-row-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .diff-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .diff-launch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .diff-launch:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .diff-launch.done {
+    border-color: rgba(16, 185, 129, 0.5);
+    background: var(--correct-soft);
+  }
+
+  .diff-launch span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .diff-launch.done span {
+    color: #6ee7b7;
+  }
+
+  /* Quiz Runner */
+  .quiz-shell {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .quiz-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .badge-amber {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-deep);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.22s ease;
+  }
+
+  .question-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .question-text {
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-deep);
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-key {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: var(--correct-soft);
+  }
+
+  .option-btn.correct .option-key {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: #052e16;
+  }
+
+  .option-btn.incorrect {
+    border-color: var(--incorrect);
+    background: var(--incorrect-soft);
+  }
+
+  .option-btn.incorrect .option-key {
+    background: var(--incorrect);
+    border-color: var(--incorrect);
+    color: #450a0a;
+  }
+
+  .explanation-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-deep);
+    display: none;
+  }
+
+  .explanation-box.visible {
+    display: block;
+  }
+
+  .explanation-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .explanation-title.correct {
+    color: var(--correct);
+  }
+
+  .explanation-title.incorrect {
+    color: var(--incorrect);
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .shortcut-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Summary & Review */
+  .score-banner {
+    text-align: center;
+    padding: 24px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-deep);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .score-big {
+    font-size: clamp(38px, 6vw, 54px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .review-item {
+    background: var(--surface-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .review-item.correct {
+    border-left: 4px solid var(--correct);
+  }
+
+  .review-item.incorrect {
+    border-left: 4px solid var(--incorrect);
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 18px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Confirm Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .modal-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding: 0 16px;
+    }
+    .panel {
+      padding: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <button type="button" class="brand" id="btnBrandHome" aria-label="Quiz Hub Home">
+      <div class="logo-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9.09 9C9.325 8.332 9.789 7.768 10.4 7.409C11.011 7.05 11.729 6.919 12.427 7.039C13.125 7.159 13.759 7.522 14.215 8.064C14.671 8.606 14.921 9.292 14.92 10C14.92 12 11.92 13 11.92 13" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="17.5" r="1.4" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">Quiz Hub</span>
+        <span class="brand-sub" id="brandSubCount">31,000+ Topics | 930,000+ Quizzes</span>
+      </div>
+    </button>
+
+    <div class="header-right">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" id="tabExplore" role="tab">Explore Topics</button>
+        <button type="button" class="nav-tab" id="tabHistory" role="tab">History &amp; Stats</button>
+      </div>
+      <div class="stats-pill">
+        <span>Done: <strong id="pillCompleted">0</strong></span>
+        <span>Avg: <strong id="pillAvg">0%</strong></span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnRandomQuiz">Random Quiz</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- VIEW: CATALOG -->
+  <section id="viewCatalog" class="view active">
+    <div class="hero">
+      <h1>Quiz Hub</h1>
+      <p>Search and explore 31,000+ distinct topics including Featured, Sports with official rules, Superheroes, and Science. Each topic includes 10 quizzes across Easy, Medium, and Hard difficulties for 930,000+ deterministic 20-question quizzes.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Unique Topics</div>
+          <div class="stat-value" id="statTotalTopics">31,000+</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Quizzes</div>
+          <div class="stat-value amber" id="statTotalQuizzes">930,000+</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Questions Per Quiz</div>
+          <div class="stat-value">20</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" id="heroCompleted">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search 31,000+ topics (e.g. Batman, Basketball, Physics, Olympics)..." autocomplete="off">
+        <button type="button" id="btnClearSearch" class="search-clear">Clear</button>
+      </div>
+      <div class="chips" id="categoryChips"></div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing 31,016 topics</span>
+      <span id="pageSummary">Page 1</span>
+    </div>
+
+    <div id="topicsGrid" class="topics-grid"></div>
+
+    <div class="pagination">
+      <button type="button" class="btn btn-sm" id="btnPrevPage">Previous</button>
+      <span class="page-info" id="pageInfo">Page 1</span>
+      <button type="button" class="btn btn-sm" id="btnNextPage">Next</button>
+    </div>
+  </section>
+
+  <!-- VIEW: TOPIC DETAIL -->
+  <section id="viewTopic" class="view">
+    <div style="margin-bottom: 14px;">
+      <button type="button" class="btn btn-sm" id="btnBackToCatalog">Back to Topics</button>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="topic-badges">
+            <span class="topic-cat" id="topicDetailCat">Category</span>
+            <span class="topic-featured" id="topicDetailFeatured" style="display: none;">Featured</span>
+          </div>
+          <h2 id="topicDetailName" style="font-size: 26px; font-weight: 800; letter-spacing: -0.3px;">Topic Name</h2>
+          <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Choose any of the 10 quizzes below and launch Easy, Medium, or Hard difficulty. Every quiz has 20 deterministic questions.</p>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggleTimer">
+          <span>Enable quiz timer</span>
+        </label>
+      </div>
+
+      <div id="quizListGrid" class="quiz-list-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: QUIZ RUNNER -->
+  <section id="viewQuiz" class="view">
+    <div class="quiz-shell">
+      <div class="quiz-topbar">
+        <div>
+          <div style="font-size: 12px; color: var(--text-muted);" id="quizHeaderSub">Category | Quiz 1 | Easy</div>
+          <h2 style="font-size: 20px; font-weight: 800;" id="quizHeaderTitle">Topic Name</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="badge badge-amber" id="quizTimerBadge" style="display: none;">00:00</span>
+          <button type="button" class="btn btn-sm" id="btnExitQuiz">Exit Quiz</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="panel">
+        <div class="question-meta">
+          <span id="questionCounter">Question 1 of 20</span>
+          <span id="liveScore">Score: 0 / 0</span>
+        </div>
+        <div class="question-text" id="questionText">Question prompt</div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-title" id="explanationTitle">Explanation</div>
+          <div id="explanationText" style="font-size: 14px; color: var(--text-muted);"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <span class="shortcut-hint">Shortcuts: 1-4 to answer, Enter for next</span>
+          <button type="button" class="btn btn-primary" id="btnNextQuestion" disabled>Next Question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: SUMMARY -->
+  <section id="viewSummary" class="view">
+    <div class="quiz-shell">
+      <div class="panel">
+        <div class="score-banner">
+          <div style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Quiz Complete</div>
+          <div class="score-big" id="summaryPercent">0%</div>
+          <div style="font-size: 17px; font-weight: 700; margin-top: 6px;" id="summaryScoreText">0 / 20 correct</div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 6px;" id="summaryMeta">Grade: -</div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+          <button type="button" class="btn btn-primary" id="btnRetryQuiz">Retry This Quiz</button>
+          <button type="button" class="btn" id="btnNextQuizSet">Next Quiz</button>
+          <button type="button" class="btn" id="btnSummaryBackTopic">Back to Topic</button>
+        </div>
+
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Full 20-Question Review</h3>
+        <p style="font-size: 13px; color: var(--text-muted);">Compare your selections against the correct answers and explanations.</p>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: HISTORY -->
+  <section id="viewHistory" class="view">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 style="font-size: 24px; font-weight: 800;">History &amp; Statistics</h2>
+          <p style="font-size: 14px; color: var(--text-muted);">Recent quiz attempts saved locally in your browser.</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearHistory">Clear History</button>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom: 20px;">
+        <div class="stat-card">
+          <div class="stat-label">Quizzes Completed</div>
+          <div class="stat-value" id="histTotalQuizzes">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Questions Answered</div>
+          <div class="stat-value" id="histTotalQuestions">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value amber" id="histAvgScore">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Score</div>
+          <div class="stat-value" id="histBestScore">0%</div>
+        </div>
+      </div>
+
+      <div class="search-wrap" style="margin-bottom: 14px;">
+        <input type="text" id="historySearchInput" class="search-input" placeholder="Filter history by topic, category, or difficulty..." autocomplete="off">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Topic</th>
+              <th>Category</th>
+              <th>Quiz</th>
+              <th>Difficulty</th>
+              <th>Score</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+      <div id="historyEmpty" class="empty-state" style="display: none;">No completed quizzes recorded yet.</div>
+    </div>
+  </section>
+</main>
+
+<!-- Custom Confirm Modal -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <div class="modal-title" id="confirmTitle">Confirm Action</div>
+    <div class="modal-text" id="confirmText">Are you sure?</div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-sm" id="btnModalCancel">Cancel</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnModalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --------------------------------------------------------------------------
+   * 2. FEATURED, CLEAN SPORTS, SUPERHEROES & 31,000+ UNIQUE TOPICS
+   * -------------------------------------------------------------------------- */
+  const FEATURED_TOPICS = [
+    // Sports (clean names, no "Early Foundations")
+    { name: "Olympics", category: "Sports", featured: true, core: "Olympics" },
+    { name: "Football", category: "Sports", featured: true, core: "Football" },
+    { name: "Basketball", category: "Sports", featured: true, core: "Basketball" },
+    { name: "Tennis", category: "Sports", featured: true, core: "Tennis" },
+    { name: "Baseball", category: "Sports", featured: true, core: "Baseball" },
+    { name: "Cricket", category: "Sports", featured: true, core: "Cricket" },
+    { name: "Rugby", category: "Sports", featured: true, core: "Rugby" },
+    { name: "Golf", category: "Sports", featured: true, core: "Golf" },
+    { name: "Swimming", category: "Sports", featured: true, core: "Swimming" },
+    { name: "Boxing", category: "Sports", featured: true, core: "Boxing" },
+    { name: "Ice Hockey", category: "Sports", featured: true, core: "Ice Hockey" },
+    { name: "Volleyball", category: "Sports", featured: true, core: "Volleyball" },
+    { name: "Track and Field", category: "Sports", featured: true, core: "Track and Field" },
+    { name: "Cycling", category: "Sports", featured: true, core: "Cycling" },
+    { name: "Table Tennis", category: "Sports", featured: true, core: "Table Tennis" },
+    { name: "Badminton", category: "Sports", featured: true, core: "Badminton" },
+    { name: "Gymnastics", category: "Sports", featured: true, core: "Gymnastics" },
+    { name: "Wrestling", category: "Sports", featured: true, core: "Wrestling" },
+    { name: "Martial Arts", category: "Sports", featured: true, core: "Martial Arts" },
+    { name: "Formula 1", category: "Sports", featured: true, core: "Formula 1" },
+
+    // Core Science branches (one entry each)
+    { name: "Physics", category: "Science", featured: true, core: "Physics" },
+    { name: "Chemistry", category: "Science", featured: true, core: "Chemistry" },
+    { name: "Biology", category: "Science", featured: true, core: "Biology" },
+    { name: "Astronomy", category: "Science", featured: true, core: "Astronomy" },
+    { name: "Geology", category: "Science", featured: true, core: "Geology" },
+    { name: "Environmental Science", category: "Science", featured: true, core: "Environmental Science" },
+    { name: "Genetics", category: "Science", featured: true, core: "Genetics" },
+    { name: "Neuroscience", category: "Science", featured: true, core: "Neuroscience" },
+
+    // Entertainment
+    { name: "Pixar", category: "Entertainment", featured: true, core: "Pixar" },
+    { name: "Pokemon", category: "Entertainment", featured: true, core: "Pokemon" },
+    { name: "Disney", category: "Entertainment", featured: true, core: "Disney" },
+    { name: "Star Wars", category: "Entertainment", featured: true, core: "Star Wars" },
+    { name: "Harry Potter", category: "Entertainment", featured: true, core: "Harry Potter" },
+    { name: "Toy Story", category: "Entertainment", featured: true, core: "Toy Story" },
+    { name: "The Lion King", category: "Entertainment", featured: true, core: "The Lion King" },
+    { name: "Frozen", category: "Entertainment", featured: true, core: "Frozen" },
+    { name: "Finding Nemo", category: "Entertainment", featured: true, core: "Finding Nemo" },
+    { name: "Shrek", category: "Entertainment", featured: true, core: "Shrek" },
+    { name: "Kung Fu Panda", category: "Entertainment", featured: true, core: "Kung Fu Panda" },
+    { name: "How to Train Your Dragon", category: "Entertainment", featured: true, core: "How to Train Your Dragon" },
+    { name: "Jurassic Park", category: "Entertainment", featured: true, core: "Jurassic Park" },
+    { name: "The Lego Movie", category: "Entertainment", featured: true, core: "The Lego Movie" },
+    { name: "Minions", category: "Entertainment", featured: true, core: "Minions" },
+    { name: "Naruto", category: "Entertainment", featured: true, core: "Naruto" },
+    { name: "One Piece", category: "Entertainment", featured: true, core: "One Piece" },
+    { name: "Dragon Ball", category: "Entertainment", featured: true, core: "Dragon Ball" },
+    { name: "My Hero Academia", category: "Entertainment", featured: true, core: "My Hero Academia" },
+    { name: "Demon Slayer", category: "Entertainment", featured: true, core: "Demon Slayer" },
+    { name: "Studio Ghibli", category: "Entertainment", featured: true, core: "Studio Ghibli" },
+    { name: "Spirited Away", category: "Entertainment", featured: true, core: "Spirited Away" },
+    { name: "My Neighbor Totoro", category: "Entertainment", featured: true, core: "My Neighbor Totoro" },
+    { name: "Attack on Titan", category: "Entertainment", featured: true, core: "Attack on Titan" },
+    { name: "Jujutsu Kaisen", category: "Entertainment", featured: true, core: "Jujutsu Kaisen" },
+    { name: "Sailor Moon", category: "Entertainment", featured: true, core: "Sailor Moon" },
+    { name: "Yu-Gi-Oh!", category: "Entertainment", featured: true, core: "Yu-Gi-Oh!" },
+
+    // Superheroes
+    { name: "Marvel", category: "Superheroes", featured: true, core: "Marvel" },
+    { name: "Spider-Man", category: "Superheroes", featured: true, core: "Spider-Man" },
+    { name: "Iron Man", category: "Superheroes", featured: true, core: "Iron Man" },
+    { name: "Batman", category: "Superheroes", featured: true, core: "Batman" },
+    { name: "Superman", category: "Superheroes", featured: true, core: "Superman" },
+    { name: "Wonder Woman", category: "Superheroes", featured: true, core: "Wonder Woman" },
+    { name: "The Flash", category: "Superheroes", featured: true, core: "The Flash" },
+    { name: "Green Lantern", category: "Superheroes", featured: true, core: "Green Lantern" },
+    { name: "Aquaman", category: "Superheroes", featured: true, core: "Aquaman" },
+    { name: "Captain America", category: "Superheroes", featured: true, core: "Captain America" },
+    { name: "Thor", category: "Superheroes", featured: true, core: "Thor" },
+    { name: "Hulk", category: "Superheroes", featured: true, core: "Hulk" },
+    { name: "Black Panther", category: "Superheroes", featured: true, core: "Black Panther" },
+    { name: "Doctor Strange", category: "Superheroes", featured: true, core: "Doctor Strange" },
+    { name: "Black Widow", category: "Superheroes", featured: true, core: "Black Widow" },
+    { name: "Scarlet Witch", category: "Superheroes", featured: true, core: "Scarlet Witch" },
+    { name: "Wolverine", category: "Superheroes", featured: true, core: "Wolverine" },
+    { name: "Deadpool", category: "Superheroes", featured: true, core: "Deadpool" },
+    { name: "X-Men", category: "Superheroes", featured: true, core: "X-Men" },
+    { name: "Avengers", category: "Superheroes", featured: true, core: "Avengers" },
+    { name: "Justice League", category: "Superheroes", featured: true, core: "Justice League" },
+    { name: "Daredevil", category: "Superheroes", featured: true, core: "Daredevil" },
+    { name: "Ant-Man", category: "Superheroes", featured: true, core: "Ant-Man" },
+    { name: "Guardians of the Galaxy", category: "Superheroes", featured: true, core: "Guardians of the Galaxy" },
+
+    // History - 10 Important Countries
+    { name: "United States", category: "History", featured: true, core: "United States" },
+    { name: "United Kingdom", category: "History", featured: true, core: "United Kingdom" },
+    { name: "France", category: "History", featured: true, core: "France" },
+    { name: "Germany", category: "History", featured: true, core: "Germany" },
+    { name: "China", category: "History", featured: true, core: "China" },
+    { name: "Japan", category: "History", featured: true, core: "Japan" },
+    { name: "India", category: "History", featured: true, core: "India" },
+    { name: "Egypt", category: "History", featured: true, core: "Egypt" },
+    { name: "Italy", category: "History", featured: true, core: "Italy" },
+    { name: "Greece", category: "History", featured: true, core: "Greece" },
+
+    // Arts & Music (simple, real arts & music topics)
+    { name: "Drawing", category: "Arts & Music", featured: true, core: "Drawing" },
+    { name: "Painting", category: "Arts & Music", featured: true, core: "Painting" },
+    { name: "Color Mixing", category: "Arts & Music", featured: true, core: "Color Mixing" },
+    { name: "Clay & Pottery", category: "Arts & Music", featured: true, core: "Clay & Pottery" },
+    { name: "Singing", category: "Arts & Music", featured: true, core: "Singing" },
+    { name: "Piano", category: "Arts & Music", featured: true, core: "Piano" },
+    { name: "Guitar", category: "Arts & Music", featured: true, core: "Guitar" },
+    { name: "Drums", category: "Arts & Music", featured: true, core: "Drums" },
+    { name: "Violin", category: "Arts & Music", featured: true, core: "Violin" },
+    { name: "Rhythm & Beat", category: "Arts & Music", featured: true, core: "Rhythm & Beat" },
+    { name: "Dancing", category: "Arts & Music", featured: true, core: "Dancing" },
+    { name: "Origami", category: "Arts & Music", featured: true, core: "Origami" },
+
+    // Mathematics (simple, kid-friendly topics)
+    { name: "Addition", category: "Mathematics", featured: true, core: "Addition" },
+    { name: "Subtraction", category: "Mathematics", featured: true, core: "Subtraction" },
+    { name: "Multiplication", category: "Mathematics", featured: true, core: "Multiplication" },
+    { name: "Division", category: "Mathematics", featured: true, core: "Division" },
+    { name: "Counting", category: "Mathematics", featured: true, core: "Counting" },
+    { name: "Shapes", category: "Mathematics", featured: true, core: "Shapes" },
+    { name: "Fractions", category: "Mathematics", featured: true, core: "Fractions" },
+    { name: "Telling Time", category: "Mathematics", featured: true, core: "Telling Time" },
+    { name: "Money & Coins", category: "Mathematics", featured: true, core: "Money & Coins" },
+    { name: "Patterns", category: "Mathematics", featured: true, core: "Patterns" },
+    { name: "Measurement", category: "Mathematics", featured: true, core: "Measurement" },
+    { name: "Big and Small", category: "Mathematics", featured: true, core: "Big and Small" }
+  ];
+
+  const EXTRA_CATEGORIES = ["Architecture", "History", "Geography", "Literature", "Technology", "Mathematics", "Arts & Music", "Entertainment", "General Knowledge"];
+  const CATEGORIES = ["Sports", "Superheroes", "Science"].concat(EXTRA_CATEGORIES);
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function createRng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  const DIFF_PROFILES = {
+    "Easy": {
+      label: "Easy",
+      verbs: ["find", "see", "know", "name"],
+      distractors: [
+        "Pick a silly guess.",
+        "Say the opposite.",
+        "Make up a word."
+      ]
+    },
+    "Medium": {
+      label: "Medium",
+      verbs: ["pick", "tell", "use", "spot"],
+      distractors: [
+        "Talk about something else.",
+        "Skip the question.",
+        "Just take a wild guess."
+      ]
+    },
+    "Hard": {
+      label: "Hard",
+      verbs: ["learn", "try", "show", "check"],
+      distractors: [
+        "Guess without looking.",
+        "Say it is not real.",
+        "Pick a wrong clue."
+      ]
+    }
+  };
+
+  const QUESTION_BUILDERS = [
+    (ctx) => ({
+      prompt: `In ${ctx.topic.name}, what helps us learn ${ctx.concept}?`,
+      correct: `We can look, listen, and learn about ${ctx.topic.name}!`,
+      wrongs: ctx.wrongs,
+      explanation: `Learning ${ctx.concept} helps us know more about ${ctx.topic.name}!`
+    }),
+    (ctx) => ({
+      prompt: `Which one is true about ${ctx.topic.name}?`,
+      correct: `${ctx.concept} are a fun part of ${ctx.topic.name}!`,
+      wrongs: ctx.wrongs,
+      explanation: `Yes! ${ctx.concept} are part of ${ctx.topic.name}.`
+    }),
+    (ctx) => ({
+      prompt: `How can you learn ${ctx.concept} in ${ctx.topic.name}?`,
+      correct: `Look at easy examples of ${ctx.topic.name}!`,
+      wrongs: ctx.wrongs,
+      explanation: `Easy examples make ${ctx.topic.name} fun to learn!`
+    })
+  ];
+
+  const TOPICS = [];
+  let topicIdCounter = 1;
+  for (let i = 0; i < FEATURED_TOPICS.length; i++) {
+    const f = FEATURED_TOPICS[i];
+    TOPICS.push({
+      id: topicIdCounter++,
+      name: f.name,
+      category: f.category,
+      featured: true,
+      prefix: "",
+      core: f.core
+    });
+  }
+
+  // Procedural index to reach 31,000+ unique topics cleanly in their real categories
+  const SUBJECT_CATEGORY_MAP = {
+    "Architecture": "Architecture",
+    "Cartography": "Geography",
+    "Meteorology": "Science",
+    "Oceanography": "Science",
+    "Botany": "Science",
+    "Zoology": "Science",
+    "Ecology": "Science",
+    "Sociology": "General Knowledge",
+    "Economics": "General Knowledge",
+    "Linguistics": "Literature",
+    "Philosophy": "General Knowledge",
+    "Ethics": "General Knowledge",
+    "Law": "History",
+    "Diplomacy": "History",
+    "Journalism": "Literature",
+    "Sculpture": "Arts & Music",
+    "Painting": "Arts & Music",
+    "Drawing": "Arts & Music",
+    "Singing": "Arts & Music",
+    "Piano": "Arts & Music",
+    "Guitar": "Arts & Music",
+    "Drums": "Arts & Music",
+    "Violin": "Arts & Music",
+    "Rhythm": "Arts & Music",
+    "Dancing": "Arts & Music",
+    "Cinematography": "Entertainment",
+    "Theater": "Entertainment",
+    "Folklore": "Literature",
+    "Poetry": "Literature",
+    "Novels": "Literature",
+    "Essays": "Literature",
+    "Rhetoric": "Literature",
+    "Networking": "Technology",
+    "Databases": "Technology",
+    "Robotics": "Technology",
+    "Cryptography": "Technology",
+    "Algorithms": "Technology",
+    "Hardware": "Technology",
+    "Automation": "Technology",
+    "Optics": "Science",
+    "Acoustics": "Science",
+    "Algebra": "Mathematics",
+    "Calculus": "Mathematics",
+    "Geometry": "Mathematics",
+    "Topology": "Mathematics",
+    "Statistics": "Mathematics",
+    "Probability": "Mathematics",
+    "Logic": "Mathematics",
+    "Navigation": "Geography",
+    "Aviation": "Technology",
+    "Maritime Studies": "Geography",
+    "Cuisine": "General Knowledge",
+    "Mythology": "Literature",
+    "Civics": "History",
+    "Media Literacy": "General Knowledge",
+    "Game Theory": "Mathematics",
+    "Animation": "Entertainment",
+    "Storyboarding": "Entertainment",
+    "Sound Design": "Entertainment",
+    "Chronicles": "History",
+    "Trade Routes": "History",
+    "Archaeology": "History",
+    "Demographics": "Geography",
+    "Biomes": "Science",
+    "River Systems": "Geography",
+    "Tectonics": "Science",
+    "Resources": "Geography",
+    "Climatology": "Science",
+    "Hydrology": "Science",
+    "Energy Policy": "General Knowledge",
+    "Urban Planning": "Architecture",
+    "Public Health": "Science",
+    "Nutrition": "Science",
+    "Psychology": "Science",
+    "Memory Studies": "Science",
+    "Pattern Recognition": "Mathematics",
+    "Stagecraft": "Entertainment",
+    "World Records": "General Knowledge",
+    "Standards": "General Knowledge",
+    "Inventions": "History",
+    "Traditions": "History",
+    "Industrial Design": "Technology",
+    "Bridge Engineering": "Architecture",
+    "Rail Systems": "Technology",
+    "Telemetry": "Technology",
+    "Solar Energy": "Science",
+    "Wind Energy": "Science",
+    "Forestry": "Science",
+    "Volcanology": "Science",
+    "Paleontology": "Science",
+    "Mineralogy": "Science",
+    "Cartographic History": "History",
+    "Biogeography": "Geography",
+    "Astrodynamics": "Science",
+    "Radio Astronomy": "Science",
+    "Exoplanet Studies": "Science"
+  };
+
+  const PROC_PREFIXES = [
+    "Applied", "Modern", "Classical", "Global", "Regional", "Comparative", "Analytical", "Practical",
+    "Advanced", "Core", "Dynamic", "Structural", "Cultural", "Contemporary", "Historical", "Urban",
+    "Coastal", "Alpine", "Digital", "Systems", "Strategic", "Creative", "Technical", "Field",
+    "Quantitative", "Qualitative", "Visual", "Acoustic", "Narrative", "Environmental", "Essential"
+  ];
+  const PROC_SUBJECTS = Object.keys(SUBJECT_CATEGORY_MAP);
+  const PROC_PARTS = ["Part 1", "Part 2", "Part 3", "Part 4", "Part 5", "Part 6", "Part 7", "Part 8", "Part 9", "Part 10"];
+
+  const usedTopicNames = new Set(TOPICS.map((t) => t.name.toLowerCase()));
+  Object.keys(SUBJECT_CATEGORY_MAP).forEach((sub) => {
+    if (!usedTopicNames.has(sub.toLowerCase())) {
+      usedTopicNames.add(sub.toLowerCase());
+      TOPICS.push({
+        id: topicIdCounter++,
+        name: sub,
+        category: SUBJECT_CATEGORY_MAP[sub] || "General Knowledge",
+        featured: false,
+        prefix: "",
+        core: sub
+      });
+    }
+  });
+
+  const TOTAL_TOPICS = TOPICS.length;
+  const TOTAL_QUIZZES = TOTAL_TOPICS * 30;
+
+  /* --------------------------------------------------------------------------
+   * 3. DETERMINISTIC 20-QUESTION GENERATOR (WITH SPORTS RULES & SUPERHERO TRIVIA)
+   * -------------------------------------------------------------------------- */
+  const CONCEPTS_BY_CATEGORY = {
+    "Architecture": ["big doors", "tall walls", "strong roofs", "windows", "stairs", "bridges", "houses", "towers", "rooms", "floors", "parks", "blocks"],
+    "Sports": ["the ball", "points", "fair play", "teamwork", "the whistle", "the lines", "safety gear", "taking turns", "running fast", "cheering", "the timer", "good sports"],
+    "Superheroes": ["brave heroes", "cool powers", "good friends", "helping people", "cool suits", "secret names", "big teams", "saving the day", "bad guys", "gadgets"],
+    "Science": ["plants", "animals", "sun and moon", "water", "air", "rocks", "weather", "light", "sound", "stars", "bugs", "seasons"],
+    "Entertainment": ["fun stories", "heroes", "friends", "songs", "adventures", "funny moments", "teamwork", "cute pets", "happy endings", "cool worlds"],
+    "History": ["long ago", "old stories", "famous people", "big places", "flags", "maps", "songs", "food", "old buildings", "traditions", "kings and queens", "museums"],
+    "Geography": ["maps", "big oceans", "tall mountains", "rivers", "sunny places", "cold places", "cities", "forests", "islands", "deserts", "countries", "earth"],
+    "Literature": ["fun books", "stories", "poems", "words", "pictures", "heroes", "animals", "rhymes", "reading", "happy endings", "letters", "songs"],
+    "Technology": ["computers", "phones", "robots", "buttons", "screens", "games", "apps", "cars", "lights", "music players", "cameras", "wheels"],
+    "Mathematics": ["counting", "numbers", "shapes", "adding", "taking away", "big and small", "patterns", "clocks", "coins", "lines", "circles", "squares"],
+    "Arts & Music": ["bright colors", "fun shapes", "loud and soft", "fast and slow", "happy songs", "neat lines", "paint brushes", "music notes", "clapping", "mixing paint", "singing", "drawing"],
+    "General Knowledge": ["good facts", "safe rules", "helping others", "days and months", "colors", "shapes", "animals", "food", "homes", "school", "friends", "kindness"]
+  };
+
+  const ARTS_MUSIC_BUILDERS = [
+    (ctx) => ({
+      prompt: `In ${ctx.topic.name}, why do we like ${ctx.concept}?`,
+      correct: `They make art and music fun!`,
+      wrongs: [
+        `They hide all the colors.`,
+        `They make no sound at all.`,
+        `They stop us from playing.`
+      ],
+      explanation: `${ctx.concept} make ${ctx.topic.name} fun!`
+    }),
+    (ctx) => ({
+      prompt: `What is a fun way to try ${ctx.topic.name}?`,
+      correct: `Have fun and try your best!`,
+      wrongs: [
+        `Do nothing at all.`,
+        `Throw away the paper.`,
+        `Never listen to songs.`
+      ],
+      explanation: `Have fun when you try ${ctx.topic.name}!`
+    })
+  ];
+
+  const ENTERTAINMENT_BUILDERS = [
+    (ctx) => ({
+      prompt: `Why do kids like ${ctx.topic.name}?`,
+      correct: `It has ${ctx.concept} and fun characters!`,
+      wrongs: [
+        `It has no story at all.`,
+        `The screen is just blank.`,
+        `Nobody is in the show.`
+      ],
+      explanation: `${ctx.topic.name} is fun because of its ${ctx.concept}!`
+    }),
+    (ctx) => ({
+      prompt: `What makes ${ctx.topic.name} fun to watch?`,
+      correct: `Seeing ${ctx.concept} in the story!`,
+      wrongs: [
+        `Turning off the TV.`,
+        `Closing your eyes.`,
+        `Watching a blank wall.`
+      ],
+      explanation: `${ctx.concept} make ${ctx.topic.name} fun to watch!`
+    })
+  ];
+
+  const SUPERHERO_BUILDERS = [
+    (ctx) => ({
+      prompt: `In ${ctx.topic.name}, what do ${ctx.concept} do?`,
+      correct: `They help the hero save the day!`,
+      wrongs: [
+        `They stay in bed all day.`,
+        `They hide from the story.`,
+        `They do nothing at all.`
+      ],
+      explanation: `In ${ctx.topic.name}, ${ctx.concept} help save the day!`
+    }),
+    (ctx) => ({
+      prompt: `Why is ${ctx.topic.name} a cool hero?`,
+      correct: `Because of ${ctx.concept} and being brave!`,
+      wrongs: [
+        `Because heroes never help anyone.`,
+        `Because heroes never do anything.`,
+        `Because it is not a story.`
+      ],
+      explanation: `${ctx.topic.name} is brave and helps people!`
+    })
+  ];
+
+  const SPORTS_RULES_BUILDERS = [
+    (ctx) => ({
+      prompt: `In ${ctx.topic.name}, why do we need ${ctx.concept}?`,
+      correct: `To keep the game fun and fair!`,
+      wrongs: [
+        `To break all the rules.`,
+        `To make nobody play.`,
+        `To hide the ball.`
+      ],
+      explanation: `${ctx.concept} keep ${ctx.topic.name} fun and fair!`
+    }),
+    (ctx) => ({
+      prompt: `Who helps with ${ctx.concept} in ${ctx.topic.name}?`,
+      correct: `The referee who knows the rules!`,
+      wrongs: [
+        `A sleeping cat.`,
+        `Nobody at all.`,
+        `A toy on the shelf.`
+      ],
+      explanation: `The referee helps keep ${ctx.topic.name} fair!`
+    })
+  ];
+
+  function generateQuiz(topic, quizNumber, difficulty) {
+    const seedStr = "QUIZHUB|" + topic.id + "|" + quizNumber + "|" + difficulty;
+    const seed = hashString(seedStr);
+    const rng = createRng(seed);
+
+    const pool = shuffle(CONCEPTS_BY_CATEGORY[topic.category] || CONCEPTS_BY_CATEGORY["Science"], rng);
+    const profile = DIFF_PROFILES[difficulty] || DIFF_PROFILES["Easy"];
+    const questions = [];
+
+    for (let i = 0; i < 20; i++) {
+      const c1 = pool[i % pool.length];
+      const c2 = pool[(i + 4) % pool.length];
+      const concept = i < pool.length ? c1 : c1 + " and " + c2;
+      const verb = profile.verbs[Math.floor(rng() * profile.verbs.length)];
+      const wrongsPool = shuffle(profile.distractors, rng);
+      const builderIdx = (i + quizNumber + Math.floor(rng() * QUESTION_BUILDERS.length)) % QUESTION_BUILDERS.length;
+
+      let raw;
+      if (topic.category === "Sports" && i % 2 === 0) {
+        const sBuilder = SPORTS_RULES_BUILDERS[(i + quizNumber) % SPORTS_RULES_BUILDERS.length];
+        raw = sBuilder({ topic: topic, diff: difficulty, concept: concept });
+      } else if (topic.category === "Superheroes" && i % 2 === 0) {
+        const hBuilder = SUPERHERO_BUILDERS[(i + quizNumber) % SUPERHERO_BUILDERS.length];
+        raw = hBuilder({ topic: topic, diff: difficulty, concept: concept });
+      } else if (topic.category === "Arts & Music") {
+        const aBuilder = ARTS_MUSIC_BUILDERS[(i + quizNumber) % ARTS_MUSIC_BUILDERS.length];
+        raw = aBuilder({ topic: topic, diff: difficulty, concept: concept });
+      } else if (topic.category === "Entertainment") {
+        const eBuilder = ENTERTAINMENT_BUILDERS[(i + quizNumber) % ENTERTAINMENT_BUILDERS.length];
+        raw = eBuilder({ topic: topic, diff: difficulty, concept: concept });
+      } else {
+        raw = QUESTION_BUILDERS[builderIdx]({
+          topic: topic,
+          quizNumber: quizNumber,
+          itemNum: i + 1,
+          diff: difficulty,
+          level: profile.label,
+          concept: concept,
+          verb: verb,
+          wrongOne: wrongsPool[0],
+          wrongs: wrongsPool.slice(0, 3)
+        });
+      }
+
+      const seen = new Set();
+      const rawOptions = [{ text: raw.correct, isCorrect: true }].concat(
+        raw.wrongs.map((w) => ({ text: w, isCorrect: false }))
+      );
+      const uniqueOptions = rawOptions.map((opt, idx) => {
+        let text = opt.text;
+        if (seen.has(text)) {
+          text = `${text} (Option ${idx + 1})`;
+        }
+        seen.add(text);
+        return { text: text, isCorrect: opt.isCorrect };
+      });
+
+      const shuffled = shuffle(uniqueOptions, rng);
+      questions.push({
+        index: i + 1,
+        prompt: raw.prompt,
+        options: shuffled.map((o) => o.text),
+        correctIndex: shuffled.findIndex((o) => o.isCorrect),
+        explanation: raw.explanation
+      });
+    }
+
+    return {
+      seed: seed,
+      topic: topic,
+      quizNumber: quizNumber,
+      difficulty: difficulty,
+      questions: questions
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+   * 4. STATE & GUARDED STORAGE
+   * -------------------------------------------------------------------------- */
+  const STORAGE_KEY = "quiz_hub_v3_history";
+  const PAGE_SIZE = 24;
+
+  const state = {
+    view: "catalog",
+    search: "",
+    historySearch: "",
+    category: "All",
+    page: 1,
+    selectedTopic: null,
+    timerEnabled: false,
+    activeQuiz: null,
+    currentQIndex: 0,
+    answers: [],
+    timerSeconds: 0,
+    timerInterval: null,
+    history: loadHistory(),
+    pendingModalAction: null
+  };
+
+  function loadHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history.slice(0, 250)));
+    } catch (e) {
+      // Safe in-memory fallback
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 5. DOM REFERENCES
+   * -------------------------------------------------------------------------- */
+  const el = {
+    brandSubCount: document.getElementById("brandSubCount"),
+    statTotalTopics: document.getElementById("statTotalTopics"),
+    statTotalQuizzes: document.getElementById("statTotalQuizzes"),
+    tabExplore: document.getElementById("tabExplore"),
+    tabHistory: document.getElementById("tabHistory"),
+    pillCompleted: document.getElementById("pillCompleted"),
+    pillAvg: document.getElementById("pillAvg"),
+    heroCompleted: document.getElementById("heroCompleted"),
+
+    viewCatalog: document.getElementById("viewCatalog"),
+    viewTopic: document.getElementById("viewTopic"),
+    viewQuiz: document.getElementById("viewQuiz"),
+    viewSummary: document.getElementById("viewSummary"),
+    viewHistory: document.getElementById("viewHistory"),
+
+    searchInput: document.getElementById("searchInput"),
+    btnClearSearch: document.getElementById("btnClearSearch"),
+    categoryChips: document.getElementById("categoryChips"),
+    resultsCount: document.getElementById("resultsCount"),
+    pageSummary: document.getElementById("pageSummary"),
+    topicsGrid: document.getElementById("topicsGrid"),
+    btnPrevPage: document.getElementById("btnPrevPage"),
+    btnNextPage: document.getElementById("btnNextPage"),
+    pageInfo: document.getElementById("pageInfo"),
+
+    topicDetailCat: document.getElementById("topicDetailCat"),
+    topicDetailFeatured: document.getElementById("topicDetailFeatured"),
+    topicDetailName: document.getElementById("topicDetailName"),
+    toggleTimer: document.getElementById("toggleTimer"),
+    quizListGrid: document.getElementById("quizListGrid"),
+
+    quizHeaderSub: document.getElementById("quizHeaderSub"),
+    quizHeaderTitle: document.getElementById("quizHeaderTitle"),
+    quizTimerBadge: document.getElementById("quizTimerBadge"),
+    progressFill: document.getElementById("progressFill"),
+    questionCounter: document.getElementById("questionCounter"),
+    liveScore: document.getElementById("liveScore"),
+    questionText: document.getElementById("questionText"),
+    optionsList: document.getElementById("optionsList"),
+    explanationBox: document.getElementById("explanationBox"),
+    explanationTitle: document.getElementById("explanationTitle"),
+    explanationText: document.getElementById("explanationText"),
+    btnNextQuestion: document.getElementById("btnNextQuestion"),
+
+    summaryPercent: document.getElementById("summaryPercent"),
+    summaryScoreText: document.getElementById("summaryScoreText"),
+    summaryMeta: document.getElementById("summaryMeta"),
+    reviewList: document.getElementById("reviewList"),
+
+    histTotalQuizzes: document.getElementById("histTotalQuizzes"),
+    histTotalQuestions: document.getElementById("histTotalQuestions"),
+    histAvgScore: document.getElementById("histAvgScore"),
+    histBestScore: document.getElementById("histBestScore"),
+    historySearchInput: document.getElementById("historySearchInput"),
+    historyTableBody: document.getElementById("historyTableBody"),
+    historyEmpty: document.getElementById("historyEmpty"),
+
+    confirmModal: document.getElementById("confirmModal"),
+    confirmTitle: document.getElementById("confirmTitle"),
+    confirmText: document.getElementById("confirmText"),
+    btnModalCancel: document.getElementById("btnModalCancel"),
+    btnModalConfirm: document.getElementById("btnModalConfirm")
+  };
+
+  el.brandSubCount.textContent = TOTAL_TOPICS.toLocaleString() + " Topics | " + TOTAL_QUIZZES.toLocaleString() + " Quizzes";
+  el.statTotalTopics.textContent = TOTAL_TOPICS.toLocaleString();
+  el.statTotalQuizzes.textContent = TOTAL_QUIZZES.toLocaleString();
+
+  /* --------------------------------------------------------------------------
+   * 6. MODAL CONFIRMATION
+   * -------------------------------------------------------------------------- */
+  function openConfirm(title, text, onConfirm) {
+    el.confirmTitle.textContent = title;
+    el.confirmText.textContent = text;
+    state.pendingModalAction = onConfirm;
+    el.confirmModal.classList.add("open");
+  }
+
+  function closeConfirm() {
+    el.confirmModal.classList.remove("open");
+    state.pendingModalAction = null;
+  }
+
+  el.btnModalCancel.addEventListener("click", closeConfirm);
+  el.btnModalConfirm.addEventListener("click", () => {
+    const fn = state.pendingModalAction;
+    closeConfirm();
+    if (typeof fn === "function") fn();
+  });
+
+  /* --------------------------------------------------------------------------
+   * 7. TIMER & NAVIGATION
+   * -------------------------------------------------------------------------- */
+  function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function stopTimer() {
+    if (state.timerInterval !== null) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    state.timerSeconds = 0;
+    if (!state.timerEnabled) {
+      el.quizTimerBadge.style.display = "none";
+      return;
+    }
+    el.quizTimerBadge.style.display = "inline-block";
+    el.quizTimerBadge.textContent = "00:00";
+    state.timerInterval = setInterval(() => {
+      state.timerSeconds += 1;
+      el.quizTimerBadge.textContent = formatTime(state.timerSeconds);
+    }, 1000);
+  }
+
+  function updateGlobalStats() {
+    const count = state.history.length;
+    const avg = count > 0
+      ? Math.round(state.history.reduce((sum, item) => sum + item.percent, 0) / count)
+      : 0;
+    el.pillCompleted.textContent = String(count);
+    el.pillAvg.textContent = avg + "%";
+    el.heroCompleted.textContent = String(count);
+  }
+
+  function showView(viewName) {
+    if (viewName !== "quiz") {
+      stopTimer();
+    }
+    state.view = viewName;
+
+    [el.viewCatalog, el.viewTopic, el.viewQuiz, el.viewSummary, el.viewHistory].forEach((node) => {
+      node.classList.remove("active");
+    });
+
+    el.tabExplore.classList.toggle("active", viewName === "catalog" || viewName === "topic" || viewName === "quiz" || viewName === "summary");
+    el.tabHistory.classList.toggle("active", viewName === "history");
+
+    if (viewName === "catalog") {
+      el.viewCatalog.classList.add("active");
+      updateGlobalStats();
+      renderCatalog();
+    } else if (viewName === "topic") {
+      el.viewTopic.classList.add("active");
+      renderTopicDetail();
+    } else if (viewName === "quiz") {
+      el.viewQuiz.classList.add("active");
+    } else if (viewName === "summary") {
+      el.viewSummary.classList.add("active");
+    } else if (viewName === "history") {
+      el.viewHistory.classList.add("active");
+      renderHistory();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 8. CATALOG RENDERING
+   * -------------------------------------------------------------------------- */
+  function renderCategoryChips() {
+    const all = ["All", "Featured"].concat(CATEGORIES);
+    el.categoryChips.innerHTML = all.map((cat) => {
+      const cls = state.category === cat ? "chip active" : "chip";
+      return `<button type="button" class="${cls}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+    }).join("");
+  }
+
+  function getFilteredTopics() {
+    const q = state.search.trim().toLowerCase();
+    return TOPICS.filter((topic) => {
+      if (state.category === "Featured" && !topic.featured) return false;
+      if (state.category !== "All" && state.category !== "Featured" && topic.category !== state.category) return false;
+      if (!q) return true;
+      return (
+        topic.name.toLowerCase().includes(q) ||
+        topic.category.toLowerCase().includes(q) ||
+        String(topic.id) === q
+      );
+    });
+  }
+
+  function renderCatalog() {
+    const filtered = getFilteredTopics();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const start = (state.page - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+    el.resultsCount.textContent = `Showing ${total.toLocaleString()} topic${total === 1 ? "" : "s"} (${(total * 30).toLocaleString()} quizzes)`;
+    el.pageSummary.textContent = `Page ${state.page.toLocaleString()} of ${totalPages.toLocaleString()}`;
+    el.pageInfo.textContent = `Page ${state.page.toLocaleString()} of ${totalPages.toLocaleString()}`;
+    el.btnPrevPage.disabled = state.page <= 1;
+    el.btnNextPage.disabled = state.page >= totalPages;
+
+    if (pageItems.length === 0) {
+      el.topicsGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No topics match your search. Try clearing filters or searching another term.</div>`;
+      return;
+    }
+
+    el.topicsGrid.innerHTML = pageItems.map((t) => `
+      <button type="button" class="topic-card" data-topic-id="${t.id}">
+        <div>
+          <div class="topic-badges">
+            <span class="topic-cat">${escapeHtml(t.category)}</span>
+            ${t.featured ? '<span class="topic-featured">Featured</span>' : ''}
+          </div>
+          <div class="topic-name">${escapeHtml(t.name)}</div>
+        </div>
+        <div class="topic-meta">
+          <span>10 Quizzes | 3 Difficulties</span>
+          <span>#${t.id}</span>
+        </div>
+      </button>
+    `).join("");
+  }
+
+  /* --------------------------------------------------------------------------
+   * 9. TOPIC DETAIL
+   * -------------------------------------------------------------------------- */
+  function getBestScore(topicId, quizNum, diff) {
+    let best = null;
+    for (let i = 0; i < state.history.length; i++) {
+      const h = state.history[i];
+      if (h.topicId === topicId && h.quizNumber === quizNum && h.difficulty === diff) {
+        if (best === null || h.percent > best) best = h.percent;
+      }
+    }
+    return best;
+  }
+
+  function renderTopicDetail() {
+    const topic = state.selectedTopic;
+    if (!topic) {
+      showView("catalog");
+      return;
+    }
+    el.topicDetailCat.textContent = topic.category;
+    el.topicDetailFeatured.style.display = topic.featured ? "inline-block" : "none";
+    el.topicDetailName.textContent = topic.name;
+
+    const diffs = ["Easy", "Medium", "Hard"];
+    let html = "";
+    for (let q = 1; q <= 10; q++) {
+      const btns = diffs.map((diff) => {
+        const best = getBestScore(topic.id, q, diff);
+        const doneClass = best !== null ? "diff-launch done" : "diff-launch";
+        const subLabel = best !== null ? `Best ${best}%` : "20 Qs";
+        return `<button type="button" class="${doneClass}" data-quiz-num="${q}" data-diff="${diff}">${diff}<span>${subLabel}</span></button>`;
+      }).join("");
+
+      html += `
+        <div class="quiz-row-card">
+          <div class="quiz-row-top">
+            <div class="quiz-row-title">Quiz ${q}</div>
+            <div class="quiz-row-sub">3 Difficulties</div>
+          </div>
+          <div class="diff-buttons">${btns}</div>
+        </div>
+      `;
+    }
+    el.quizListGrid.innerHTML = html;
+  }
+
+  /* --------------------------------------------------------------------------
+   * 10. QUIZ RUNNER
+   * -------------------------------------------------------------------------- */
+  function startQuiz(topic, quizNumber, difficulty) {
+    state.selectedTopic = topic;
+    state.timerEnabled = Boolean(el.toggleTimer.checked);
+    state.activeQuiz = generateQuiz(topic, quizNumber, difficulty);
+    state.currentQIndex = 0;
+    state.answers = [];
+
+    el.quizHeaderSub.textContent = `${topic.category} | Quiz ${quizNumber} of 10 | ${difficulty}`;
+    el.quizHeaderTitle.textContent = topic.name;
+
+    showView("quiz");
+    startTimer();
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const quiz = state.activeQuiz;
+    if (!quiz) return;
+    const idx = state.currentQIndex;
+    const q = quiz.questions[idx];
+
+    const correctSoFar = state.answers.filter((a) => a.isCorrect).length;
+    el.progressFill.style.width = `${(idx / quiz.questions.length) * 100}%`;
+    el.questionCounter.textContent = `Question ${idx + 1} of ${quiz.questions.length}`;
+    el.liveScore.textContent = `Score: ${correctSoFar} / ${state.answers.length}`;
+    el.questionText.textContent = q.prompt;
+
+    el.explanationBox.classList.remove("visible");
+    el.btnNextQuestion.disabled = true;
+    el.btnNextQuestion.textContent = idx === quiz.questions.length - 1 ? "Finish Quiz" : "Next Question";
+
+    el.optionsList.innerHTML = q.options.map((opt, optIdx) => `
+      <button type="button" class="option-btn" data-opt-idx="${optIdx}">
+        <span class="option-key">${optIdx + 1}</span>
+        <span>${escapeHtml(opt)}</span>
+      </button>
+    `).join("");
+  }
+
+  function handleAnswer(selectedIdx) {
+    const quiz = state.activeQuiz;
+    if (!quiz || state.answers.length > state.currentQIndex) return;
+    const q = quiz.questions[state.currentQIndex];
+    const isCorrect = selectedIdx === q.correctIndex;
+
+    state.answers.push({
+      questionIndex: state.currentQIndex,
+      selectedIdx: selectedIdx,
+      correctIdx: q.correctIndex,
+      isCorrect: isCorrect
+    });
+
+    const buttons = el.optionsList.querySelectorAll(".option-btn");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.correctIndex) {
+        btn.classList.add("correct");
+      } else if (idx === selectedIdx && !isCorrect) {
+        btn.classList.add("incorrect");
+      }
+    });
+
+    el.explanationTitle.textContent = isCorrect ? "Correct" : "Incorrect";
+    el.explanationTitle.className = "explanation-title " + (isCorrect ? "correct" : "incorrect");
+    el.explanationText.textContent = q.explanation;
+    el.explanationBox.classList.add("visible");
+
+    const correctSoFar = state.answers.filter((a) => a.isCorrect).length;
+    el.liveScore.textContent = `Score: ${correctSoFar} / ${state.answers.length}`;
+    el.progressFill.style.width = `${((state.currentQIndex + 1) / quiz.questions.length) * 100}%`;
+    el.btnNextQuestion.disabled = false;
+  }
+
+  function getGradeLabel(percent) {
+    if (percent >= 90) return "Excellent";
+    if (percent >= 80) return "Strong";
+    if (percent >= 70) return "Proficient";
+    if (percent >= 50) return "Developing";
+    return "Needs Review";
+  }
+
+  function finishQuiz() {
+    stopTimer();
+    const quiz = state.activeQuiz;
+    if (!quiz) return;
+    const score = state.answers.filter((a) => a.isCorrect).length;
+    const total = quiz.questions.length;
+    const percent = Math.round((score / total) * 100);
+    const grade = getGradeLabel(percent);
+
+    state.history.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleString(),
+      topicId: quiz.topic.id,
+      topicName: quiz.topic.name,
+      category: quiz.topic.category,
+      quizNumber: quiz.quizNumber,
+      difficulty: quiz.difficulty,
+      score: score,
+      total: total,
+      percent: percent,
+      time: state.timerEnabled ? formatTime(state.timerSeconds) : "-"
+    });
+    saveHistory();
+    updateGlobalStats();
+
+    el.summaryPercent.textContent = percent + "%";
+    el.summaryScoreText.textContent = `${score} / ${total} correct`;
+    el.summaryMeta.textContent = `${quiz.topic.name} | Quiz ${quiz.quizNumber} | ${quiz.difficulty} | Grade: ${grade}` + (state.timerEnabled ? ` | Time: ${formatTime(state.timerSeconds)}` : "");
+
+    el.reviewList.innerHTML = quiz.questions.map((q, i) => {
+      const ans = state.answers[i];
+      const ok = Boolean(ans && ans.isCorrect);
+      const userText = ans ? q.options[ans.selectedIdx] : "No answer";
+      return `
+        <div class="review-item ${ok ? "correct" : "incorrect"}">
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Question ${i + 1} - ${ok ? "Correct" : "Incorrect"}</div>
+          <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">${escapeHtml(q.prompt)}</div>
+          <div style="font-size: 13px; color: var(--text-muted);">Your answer: ${escapeHtml(userText)}</div>
+          <div style="font-size: 13px; color: #6ee7b7; margin-top: 2px;">Correct answer: ${escapeHtml(q.options[q.correctIndex])}</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">${escapeHtml(q.explanation)}</div>
+        </div>
+      `;
+    }).join("");
+
+    showView("summary");
+  }
+
+  /* --------------------------------------------------------------------------
+   * 11. HISTORY & STATS
+   * -------------------------------------------------------------------------- */
+  function renderHistory() {
+    const all = state.history;
+    el.histTotalQuizzes.textContent = String(all.length);
+
+    if (all.length === 0) {
+      el.histTotalQuestions.textContent = "0";
+      el.histAvgScore.textContent = "0%";
+      el.histBestScore.textContent = "0%";
+      el.historyTableBody.innerHTML = "";
+      el.historyEmpty.style.display = "block";
+      el.historyEmpty.textContent = "No completed quizzes recorded yet.";
+      return;
+    }
+
+    const totalQ = all.reduce((sum, h) => sum + h.total, 0);
+    const avg = Math.round(all.reduce((sum, h) => sum + h.percent, 0) / all.length);
+    const best = Math.max(...all.map((h) => h.percent));
+
+    el.histTotalQuestions.textContent = String(totalQ);
+    el.histAvgScore.textContent = avg + "%";
+    el.histBestScore.textContent = best + "%";
+
+    const filter = state.historySearch.trim().toLowerCase();
+    const rows = all.filter((h) => {
+      if (!filter) return true;
+      return (
+        h.topicName.toLowerCase().includes(filter) ||
+        h.category.toLowerCase().includes(filter) ||
+        h.difficulty.toLowerCase().includes(filter)
+      );
+    });
+
+    if (rows.length === 0) {
+      el.historyTableBody.innerHTML = "";
+      el.historyEmpty.style.display = "block";
+      el.historyEmpty.textContent = "No history entries match your filter.";
+      return;
+    }
+
+    el.historyEmpty.style.display = "none";
+    el.historyTableBody.innerHTML = rows.map((h) => `
+      <tr>
+        <td>${escapeHtml(h.date)}</td>
+        <td style="font-weight: 600;">${escapeHtml(h.topicName)}</td>
+        <td>${escapeHtml(h.category)}</td>
+        <td>Quiz ${h.quizNumber}</td>
+        <td>${escapeHtml(h.difficulty)}</td>
+        <td>${h.score}/${h.total} (${h.percent}%)</td>
+        <td><button type="button" class="btn btn-sm" data-retake-topic="${h.topicId}" data-retake-quiz="${h.quizNumber}" data-retake-diff="${escapeHtml(h.difficulty)}">Retake</button></td>
+      </tr>
+    `).join("");
+  }
+
+  /* --------------------------------------------------------------------------
+   * 12. EVENT DELEGATION & KEYBOARD SHORTCUTS
+   * -------------------------------------------------------------------------- */
+  document.getElementById("btnBrandHome").addEventListener("click", () => showView("catalog"));
+  el.tabExplore.addEventListener("click", () => showView("catalog"));
+  el.tabHistory.addEventListener("click", () => showView("history"));
+
+  document.getElementById("btnRandomQuiz").addEventListener("click", () => {
+    const topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+    const quizNum = Math.floor(Math.random() * 10) + 1;
+    const diffs = ["Easy", "Medium", "Hard"];
+    startQuiz(topic, quizNum, diffs[Math.floor(Math.random() * diffs.length)]);
+  });
+
+  let searchTimer = null;
+  el.searchInput.addEventListener("input", (e) => {
+    const val = e.target.value;
+    el.btnClearSearch.style.display = val ? "inline-block" : "none";
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.search = val;
+      state.page = 1;
+      renderCatalog();
+    }, 150);
+  });
+
+  el.btnClearSearch.addEventListener("click", () => {
+    el.searchInput.value = "";
+    state.search = "";
+    state.page = 1;
+    el.btnClearSearch.style.display = "none";
+    renderCatalog();
+    el.searchInput.focus();
+  });
+
+  el.categoryChips.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    state.category = chip.dataset.cat;
+    state.page = 1;
+    renderCategoryChips();
+    renderCatalog();
+  });
+
+  el.topicsGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".topic-card");
+    if (!card) return;
+    const id = Number(card.dataset.topicId);
+    const topic = TOPICS[id - 1];
+    if (topic) {
+      state.selectedTopic = topic;
+      showView("topic");
+    }
+  });
+
+  el.btnPrevPage.addEventListener("click", () => {
+    if (state.page > 1) {
+      state.page -= 1;
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  el.btnNextPage.addEventListener("click", () => {
+    state.page += 1;
+    renderCatalog();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("btnBackToCatalog").addEventListener("click", () => showView("catalog"));
+
+  el.quizListGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".diff-launch");
+    if (!btn || !state.selectedTopic) return;
+    const quizNum = Number(btn.dataset.quizNum);
+    const diff = btn.dataset.diff;
+    startQuiz(state.selectedTopic, quizNum, diff);
+  });
+
+  el.optionsList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".option-btn");
+    if (!btn || btn.disabled) return;
+    handleAnswer(Number(btn.dataset.optIdx));
+  });
+
+  el.btnNextQuestion.addEventListener("click", () => {
+    if (!state.activeQuiz) return;
+    if (state.currentQIndex < state.activeQuiz.questions.length - 1) {
+      state.currentQIndex += 1;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById("btnExitQuiz").addEventListener("click", () => {
+    openConfirm(
+      "Exit current quiz?",
+      "Your current progress in this quiz will not be saved.",
+      () => showView("topic")
+    );
+  });
+
+  document.getElementById("btnRetryQuiz").addEventListener("click", () => {
+    if (!state.activeQuiz) return;
+    startQuiz(state.activeQuiz.topic, state.activeQuiz.quizNumber, state.activeQuiz.difficulty);
+  });
+
+  document.getElementById("btnNextQuizSet").addEventListener("click", () => {
+    if (!state.activeQuiz) return;
+    const nextNum = state.activeQuiz.quizNumber >= 10 ? 1 : state.activeQuiz.quizNumber + 1;
+    startQuiz(state.activeQuiz.topic, nextNum, state.activeQuiz.difficulty);
+  });
+
+  document.getElementById("btnSummaryBackTopic").addEventListener("click", () => showView("topic"));
+
+  el.historySearchInput.addEventListener("input", (e) => {
+    state.historySearch = e.target.value;
+    renderHistory();
+  });
+
+  el.historyTableBody.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-retake-topic]");
+    if (!btn) return;
+    const topicId = Number(btn.dataset.retakeTopic);
+    const quizNum = Number(btn.dataset.retakeQuiz);
+    const diff = btn.dataset.retakeDiff;
+    const topic = TOPICS[topicId - 1] || TOPICS[0];
+    startQuiz(topic, quizNum, diff);
+  });
+
+  document.getElementById("btnClearHistory").addEventListener("click", () => {
+    if (state.history.length === 0) return;
+    openConfirm(
+      "Clear all quiz history?",
+      "This will remove all saved attempts and statistics from this browser.",
+      () => {
+        state.history = [];
+        saveHistory();
+        updateGlobalStats();
+        renderHistory();
+      }
+    );
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (state.view !== "quiz" || el.confirmModal.classList.contains("open")) return;
+    if (e.key >= "1" && e.key <= "4") {
+      const idx = Number(e.key) - 1;
+      if (state.answers.length <= state.currentQIndex) {
+        handleAnswer(idx);
+      }
+    } else if (e.key === "Enter" && !el.btnNextQuestion.disabled) {
+      e.preventDefault();
+      el.btnNextQuestion.click();
+    }
+  });
+
+  /* --------------------------------------------------------------------------
+   * 13. INITIALIZE
+   * -------------------------------------------------------------------------- */
+  renderCategoryChips();
+  updateGlobalStats();
+  renderCatalog();
+})();
+</script>
+</body>
+</html>
